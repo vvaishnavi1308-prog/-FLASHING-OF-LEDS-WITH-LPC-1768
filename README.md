@@ -42,19 +42,40 @@ Header:
 Delay.h, stdutils.h, gpioi.h
 
 # PIN DIAGRAM :
- 
+  <img width="905" height="586" alt="image" src="https://github.com/user-attachments/assets/2c99f636-20a0-431d-8a91-6f352d6d1b30" />
+
 
 # CIRCUIT DIAGRAM:
- 
- 
-# PROGRAM:
+ <img width="835" height="455" alt="image" src="https://github.com/user-attachments/assets/83244cd6-a4a4-4ad7-a33b-9af0270a57e8" />
 
+ 
+## PROGRAM:
 
+```
+#include <lpc17xx.h>
+#include "delay.h" //User defined library which conatins the delay routines #include "gpio.h"
+#define LED P1_29 // Led is connected to P1.29
+/* start the main program */ int main()
+{
+SystemInit(); //Clock and PLL configuration
+GPIO_PinFunction(LED,PINSEL_FUNC_0); // Configure Pin for Gpio
+GPIO_PinDirection(LED,OUTPUT); // Configure the pin as OUTPUT GPIO_PinWrite(LED,LOW);
+while(1)
+{
+/* Turn On all the leds and wait for 100ms */
+
+GPIO_PinWrite(LED,HIGH); // Make all the Port pin as high
+DELAY_ms(100);
+GPIO_PinWrite(LED,LOW); // Make all the Port pin as low DELAY_ms(100);
+}
+}
+```
  
 # Output:
+<img width="647" height="472" alt="image" src="https://github.com/user-attachments/assets/4fb09954-d4b6-47bd-9f05-33de7ce20c5d" />
 
-
-
+# Result:
+The experiment on toggling an LED with the ARM LPC1768 microcontroller was successfully performed. The LED flashed ON and OFF at regular intervals as programmed, confirming correct interfacing and functioning of the GPIO operations. The code compiled without errors, and all hardware connections were verified to work as expected. The experiment demonstrated the basic use of GPIO for output and timing control using software delays.
 
 
 
